@@ -1,9 +1,22 @@
-import Link from "next/link";
+import Button from "@/app/components/Button";
+
+const linkList = [
+    {
+        name: "works",
+        link: "/works"
+    },
+    {
+        name: "exercises",
+        link: "/exercises"
+    }
+]
 
 export default function Home() {
     return (
         <div className="">
-            <Link href={'/works'}>To my works</Link>
+            {
+                linkList.map(link => <Button key={link.name} href={link.link}>{link.name}</Button>)
+            }
         </div>
     );
 }

@@ -21,7 +21,7 @@ const SplashScreen = () => {
                 await animate(ebiScope.current, {
                     x: 0,
                     rotate: [0, -5, 5, -5, 5, -5, 0]
-                }, {default: {duration: 2}})
+                }, {default: {duration: 1.5}})
 
                 await animate(ebiScope.current, {
                     x: [-0, -35, -70, -105, -140],
@@ -30,13 +30,12 @@ const SplashScreen = () => {
                 }, {
                     default: {
                         ease: 'linear',
-                        duration: 1
+                        duration: 0.75
                     }
                 })
 
                 console.log(surfaceRef.current.offsetTop)
                 console.log(platformRef.current.offsetTop)
-
 
                 await animate(ebiScope.current, {
                     // @ts-ignore
@@ -55,25 +54,26 @@ const SplashScreen = () => {
     }, [startAnimation]);
 
     return (
-        <div className={'w-full h-full relative'}>
+        <div className={'w-full h-screen relative overflow-hidden'}>
             <button onClick={handleAnimate} className={'bg-black z-50 relative'}>Start</button>
 
             <div className={'w-full h-full absolute top-0 left-0'}>
                 <div className={'h-2/3 w-full bg-gradient-to-b from-cyan-500 to-cyan-100 relative'}>
+                    <div
+                        className={'absolute left-full -translate-x-full bottom-20 flex flex-col bg-red-50'}>
+                        <motion.div ref={ebiScope} initial={{x: 100}} className={'h-20 w-20 grow-0 shrink-0 relative'}>
+                            <Image src={'/ebi.png'} alt={'ebi'} fill={true} className={''}/>
+                        </motion.div>
 
+                        <div ref={platformRef} className={'w-64 h-4'}></div>
+                    </div>
                 </div>
-                <div className={'h-1/3 w-full bg-gradient-to-b from-blue-200 to-blue-500'} ref={surfaceRef}>
+                <div className={'h-[200rem] w-full bg-gradient-to-b from-blue-200 to-blue-500'} ref={surfaceRef}>
 
                 </div>
             </div>
 
-            <div className={'absolute left-full -translate-x-full top-1/2 flex flex-col'}>
-                <motion.div ref={ebiScope} initial={{x: 100}} className={'h-16 w-16 grow-0 shrink-0 relative'}>
-                    <Image src={'/ebi.png'} alt={'ebi'} fill={true} className={''}/>
-                </motion.div>
 
-                <div ref={platformRef} className={'w-64 h-4'}></div>
-            </div>
         </div>
     )
 }
