@@ -5,8 +5,8 @@ import SearchBar from "@/app/exercises/github-repo-search-clone/components/Searc
 import {Suspense, useState} from "react";
 import {fetchRepos} from "@/app/exercises/github-repo-search-clone/api/repos";
 import {useSuspenseQuery} from "@tanstack/react-query";
-import Link from "next/link";
 import Pagination from "@/app/exercises/github-repo-search-clone/components/Pagination";
+import RepoItem from "@/app/exercises/github-repo-search-clone/components/RepoItem";
 
 const SEARCH_QUERY = 'query'
 
@@ -114,16 +114,8 @@ const ResultPage = ({query}: {
             </div>
 
             {data.items.map(repo =>
-                <div key={repo.id}>
-                    <Link href={repo.html_url}>{repo.full_name}</Link>
-                    <span>{repo.description}</span>
-                    <div>
-                        <span>{repo.stargazers_count} stars</span>
-                        <span>-</span>
-                        <span>Updated on {new Date(repo.updated_at).toDateString()}</span>
-                    </div>
-                </div>)
-            }
+                <RepoItem repo={repo} key={repo.id}/>
+            )}
 
             <Pagination totalPages={totalPages} currentPage={currentPage}
                         onPageChange={(page) => setCurrentPage(page)}/>
