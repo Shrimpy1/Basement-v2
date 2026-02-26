@@ -45,11 +45,11 @@ const ORDER_OPTIONS = [
 
 const RepoSearchPage = () => {
     const params = useSearchParams()
-    const query = params.get(SEARCH_QUERY)
+    const query = params.get(SEARCH_QUERY) || ''
 
     return (
         <div className={'container mx-auto flex flex-col gap-4'}>
-            <SearchBar action={''} inputProps={{name: SEARCH_QUERY}}/>
+            <SearchBar action={''} inputProps={{name: SEARCH_QUERY, defaultValue: query}}/>
             {
                 query &&
                 <Suspense fallback={<span>Loading...</span>}>

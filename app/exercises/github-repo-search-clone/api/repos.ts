@@ -8,8 +8,5 @@ export const fetchRepos = async (
     currentPage: number
 ) => {
     const data = await fetch(`https://api.github.com/search/repositories?q=${query}${(sort !== undefined) ? `&sort=${sort}` : ''}&order=${order}&per_page=${pagination}&page=${currentPage}`)
-    const res = await data.json() as RepoRes
-
-    console.log(res)
-    return res
+    return await data.json() as RepoRes
 }

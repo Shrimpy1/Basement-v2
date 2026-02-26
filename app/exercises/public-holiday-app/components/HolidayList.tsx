@@ -1,7 +1,7 @@
 'use client'
 
 import {useQuery} from "@tanstack/react-query";
-import {Holiday, parseHoliday} from "@/app/exercises/public-holiday-app/components/Holiday";
+import {Holiday, parseHoliday} from "@/app/exercises/public-holiday-app/type/Holiday";
 
 const THIS_YEAR = new Date().getFullYear()
 
