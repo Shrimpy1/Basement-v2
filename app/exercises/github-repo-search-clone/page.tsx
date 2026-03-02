@@ -3,10 +3,9 @@
 import {useSearchParams} from "next/navigation";
 import SearchBar from "@/app/exercises/github-repo-search-clone/components/SearchBar";
 import {Suspense, useState} from "react";
-import {fetchRepos} from "@/app/exercises/github-repo-search-clone/api/repos";
-import {useSuspenseQuery} from "@tanstack/react-query";
 import Pagination from "@/app/exercises/github-repo-search-clone/components/Pagination";
 import RepoItem from "@/app/exercises/github-repo-search-clone/components/RepoItem";
+import {useRepos} from "@/app/exercises/github-repo-search-clone/hooks/useRepos";
 
 const SEARCH_QUERY = 'query'
 
@@ -68,10 +67,7 @@ const ResultPage = ({query}: {
     const [order, setOrder] = useState(ORDER_OPTIONS[0].value)
     const [currentPage, setCurrentPage] = useState(1)
 
-    const {data} = useSuspenseQuery({
-        queryKey: ['repo', {query, pagination, sort, order, currentPage}],
-        queryFn: () => fetchRepos(query, pagination, sort, order, currentPage)
-    })
+    const {data} = useRepos({query, pagination, sort, order, currentPage})
 
     const totalPages = Math.floor(Math.min(data.total_count, 1000) / Number(pagination))
 

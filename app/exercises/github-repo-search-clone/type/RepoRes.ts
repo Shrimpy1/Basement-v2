@@ -1,6 +1,6 @@
 export type RepoRes = {
-    total_count: 40,
-    incomplete_results: false,
+    total_count: number,
+    incomplete_results: boolean,
     items: Repo[]
 }
 
